@@ -1,0 +1,22 @@
+{
+  "name": "Smart Alarm Assistant",
+  "short_name": "Smart Alarm",
+  "description": "Smart Alarm Assistant for students with alarm, planner, sleep tracking and reminders",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/app-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/app-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

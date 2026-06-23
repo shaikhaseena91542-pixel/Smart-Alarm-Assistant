@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Alarm Assistant</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="icons/app-logo.png">
+    <link rel="apple-touch-icon" href="icons/app-logo.png">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+
+<div class="phone-app">
+
+<header class="app-header">
+    <div>
+        <h1>⏰ Smart Alarm Assistant</h1>
+        <p>Your daily wake-up partner</p>
+    </div>
+    <div class="profile-circle">H</div>
+</header>
+
+<section class="page active" id="homePage">
+    <h2>🏠 Dashboard</h2>
+
+    <div class="dashboard-grid">
+        <div class="dash-card">
+            <h3>Next Alarm</h3>
+            <p id="homeAlarm">Not Set</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>👤 User</h3>
+            <p id="homeUserName">Not Set</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>📅 Important Event</h3>
+            <p id="homeExam">Not Added</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>🎯 Main Goal</h3>
+            <p id="homeGoal">No Goal</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>Sleep</h3>
+            <p id="homeSleep">Not Added</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>🔥 Streak</h3>
+            <p id="homeStreak">0 Days</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>📊 Progress</h3>
+            <p id="homeProgress">0%</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>📘 Event Countdown</h3>
+            <p id="homeExamCountdown">Not Added</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>🏆 Badge</h3>
+            <p id="homeBadge">No Badge</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>😴 Sleep Score</h3>
+            <p id="homeSleepScore">Not Added</p>
+        </div>
+
+    </div>
+
+    <div class="quote-card">
+        <h3>✨ Motivation</h3>
+        <p id="dailyMotivation">Loading motivation...</p>
+    </div>
+
+    <div class="quote-card">
+        <h3>📅 Weekly Report</h3>
+        <p id="weeklyReport">Your weekly report will appear here.</p>
+    </div>
+
+    <div class="quote-card">
+        <h3>🏅 Achievement Level</h3>
+        <p id="achievementLevel">Beginner Learner</p>
+    </div>
+
+    <div class="quote-card">
+        <h3>📈 Monthly Analytics</h3>
+        <p id="monthlyAnalytics">Monthly analytics will appear here.</p>
+    </div>
+</section>
+
+<section class="page" id="alarmPage">
+    <h2>⏰ Alarm Setup</h2>
+
+    <div class="card">
+        <label>Wake-up Time</label>
+        <input type="time" id="alarmTime">
+    </div>
+
+    <div class="card">
+        <label>Important Event</label>
+        <input type="text" id="examName" placeholder="Example: Exam, Meeting, Interview, Client Call">
+
+        <label>Event Date</label>
+        <input type="date" id="examDate">
+    </div>
+
+    <button onclick="setAlarm()" class="main-btn">Set Smart Alarm</button>
+    <button onclick="resetForNewAlarm()" class="main-btn reset-btn">Set New Alarm</button>
+
+    <h2 id="message"></h2>
+
+    <div id="numberBox" class="stop-box">
+        <p>Alarm Status:</p>
+        <h1 id="randomNumber">WAKE UP</h1>
+    </div>
+
+    <div id="voiceText" class="result-card"></div>
+</section>
+
+<section class="page" id="studyPage">
+    <h2>📚 Daily Planner</h2>
+
+    <div class="card">
+        <label>Today's Main Goal</label>
+        <input type="text" id="studyGoal" placeholder="Example: Study, Office Work, Business Plan, Exercise">
+    </div>
+
+    <div class="card">
+        <label>Task 1</label>
+        <input type="text" id="task1" placeholder="Enter task 1">
+
+        <label>
+            <input type="checkbox" id="task1Done" onchange="updateStudyProgress()">
+            Completed
+        </label>
+
+        <label>Task 2</label>
+        <input type="text" id="task2" placeholder="Enter task 2">
+
+        <label>
+            <input type="checkbox" id="task2Done" onchange="updateStudyProgress()">
+            Completed
+        </label>
+
+        <label>Task 3</label>
+        <input type="text" id="task3" placeholder="Enter task 3">
+
+        <label>
+            <input type="checkbox" id="task3Done" onchange="updateStudyProgress()">
+            Completed
+        </label>
+
+        <div class="progress-box">
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+            <p id="progressText">0% Completed</p>
+        </div>
+
+        <button onclick="updateStudyStreak()" class="main-btn">
+            Update Streak
+        </button>
+    </div>
+</section>
+
+<section class="page" id="sleepPage">
+    <h2>😴 Sleep Tracker</h2>
+
+    <div class="card">
+        <label>Sleep Time</label>
+        <input type="time" id="sleepTime">
+
+        <label>Wake-up Time is taken from Alarm Time</label>
+    </div>
+
+    <div class="quote-card">
+        <h3>Sleep Tip</h3>
+        <p>Try to sleep around 7–8 hours daily.</p>
+    </div>
+</section>
+
+<section class="page" id="profilePage">
+    <h2>👤 Profile</h2>
+
+    <div class="card">
+
+        <label>Name</label>
+        <input type="text" id="userName" placeholder="Enter your name">
+
+        <label>User Type</label>
+        <select id="userType">
+            <option value="student">👩‍🎓 Student</option>
+            <option value="working">👨‍💼 Working Person</option>
+            <option value="business">👨‍💻 Business Person</option>
+            <option value="general">🏠 General User</option>
+        </select>
+
+        <label>Course / Work Role</label>
+        <input type="text" id="courseName" placeholder="Example: Student, Employee, Business Owner">
+
+        <label>College / Company</label>
+        <input type="text" id="collegeName" placeholder="Enter your college or company">
+
+        <button onclick="saveProfile()" class="main-btn">
+            Save Profile
+        </button>
+
+    </div>
+</section>
+
+<section class="page" id="settingsPage">
+    <h2>⚙️ Settings</h2>
+
+    <div class="card">
+        <label>Dark Mode</label>
+        <button onclick="toggleDarkMode()" class="main-btn">
+            Toggle Dark Mode
+        </button>
+    </div>
+
+    <div class="card">
+
+        <label>🔔 Notifications</label>
+        <select id="notificationSetting" onchange="saveSettings()">
+            <option value="on">ON</option>
+            <option value="off">OFF</option>
+        </select>
+
+        <label>🎵 Alarm Sound</label>
+        <select id="alarmSoundType" onchange="saveSettings()">
+            <option value="classic">Classic Bell</option>
+            <option value="school">School Bell</option>
+            <option value="nature">Nature Sound</option>
+            <option value="motivation">Motivation Sound</option>
+            <option value="emergency">Emergency Siren</option>
+        </select>
+
+        <label>🔊 Alarm Volume</label>
+        <input type="range"
+               id="alarmVolume"
+               min="0"
+               max="1"
+               step="0.1"
+               value="1"
+               onchange="saveSettings()">
+
+        <label>🌍 Language</label>
+        <select id="languageSetting" onchange="saveSettings()">
+            <option value="english">English</option>
+            <option value="telugu">తెలుగు</option>
+            <option value="hindi">हिन्दी</option>
+            <option value="tamil">தமிழ்</option>
+            <option value="kannada">ಕನ್ನಡ</option>
+            <option value="malayalam">മലയാളം</option>
+            <option value="bengali">বাংলা</option>
+            <option value="marathi">मराठी</option>
+        </select>
+
+    </div>
+</section>
+
+<nav class="bottom-nav">
+    <button onclick="showPage('homePage')">🏠<span>Home</span></button>
+    <button onclick="showPage('alarmPage')">⏰<span>Alarm</span></button>
+    <button onclick="showPage('studyPage')">📚<span>Planner</span></button>
+    <button onclick="showPage('sleepPage')">😴<span>Sleep</span></button>
+    <button onclick="showPage('profilePage')">👤<span>Profile</span></button>
+    <button onclick="showPage('settingsPage')">⚙️<span>Settings</span></button>
+</nav>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
